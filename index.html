@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071b16">
+<title>A Christmas Surprise for SUFUUU</title>
+<style>
+:root{--gold:#f6d88b;--red:#9e2031;--green:#071b16}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:#fff;background:radial-gradient(circle at 50% 10%,#1e5941 0,#0b2b22 38%,#030b09 100%);font-family:Georgia,serif;overflow-x:hidden}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:5}
+.wrap{min-height:100vh;display:grid;place-items:center;padding:24px 14px;position:relative}
+.card{width:min(100%,470px);text-align:center;padding:28px 22px 30px;border:1px solid #caa65a88;border-radius:24px;background:linear-gradient(145deg,#102d24dd,#06130fee);box-shadow:0 0 55px #d4a94b25,inset 0 0 30px #d6b15b12;position:relative;overflow:hidden}
+.kicker{letter-spacing:5px;color:var(--gold);font:11px Arial,sans-serif}
+h1{font-size:clamp(34px,9vw,54px);line-height:1.03;margin:15px 0 8px;color:var(--gold);text-shadow:0 0 22px #f5d17b55}
+.name{font-size:clamp(28px,8vw,42px);color:#fff;margin:12px 0 4px;font-style:italic}
+.sub{font:12px Arial,sans-serif;letter-spacing:3px;color:#e9d7a8}
+.divider{height:1px;background:linear-gradient(90deg,transparent,#d6b15b,transparent);margin:22px 0}
+.envelope-area{height:190px;display:grid;place-items:center;perspective:900px;margin:8px 0 14px}
+.envelope{width:230px;height:145px;position:relative;cursor:pointer;filter:drop-shadow(0 15px 18px #0009);transition:transform .5s}
+.env-back{position:absolute;inset:0;background:#8e1e31;border:2px solid #d6b15b;border-radius:7px}
+.letter{position:absolute;left:14px;right:14px;bottom:12px;height:112px;background:#fff5dc;color:#6b1a25;border-radius:4px;display:grid;place-items:center;font-size:17px;transition:transform 1s ease;box-shadow:0 0 12px #0005}
+.flap{position:absolute;inset:0;background:linear-gradient(145deg,#b72a40,#741525);clip-path:polygon(0 0,100% 0,50% 60%);transform-origin:top;transition:transform .8s;z-index:3;border-top:2px solid #e6c16e}
+.seal{position:absolute;z-index:4;left:50%;top:52%;transform:translate(-50%,-50%);width:43px;height:43px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe7a3,#a87924 70%);color:#6b1a25;display:grid;place-items:center;font-size:20px;box-shadow:0 2px 10px #0008;transition:opacity .3s}
+.open .flap{transform:rotateX(180deg);z-index:1}.open .letter{transform:translateY(-88px)}.open .seal{opacity:0}.open .envelope{transform:translateY(18px)}
+.hint{font:12px Arial,sans-serif;color:#e8d9b7;letter-spacing:1px}
+.message{display:none;animation:rise 1s both}.open+.message{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.wish{font-size:19px;line-height:1.55;color:#fff2d4}.gift{margin:20px auto 8px;width:100px;height:88px;position:relative;cursor:pointer;filter:drop-shadow(0 0 18px #efc76c55);animation:pulse 2s infinite}
+.giftbox{position:absolute;bottom:0;left:8px;width:84px;height:62px;background:linear-gradient(90deg,#9b1e30,#d43b48,#8d1729);border:2px solid var(--gold);border-radius:5px}
+.giftbox:before{content:"";position:absolute;left:33px;top:0;width:14px;height:100%;background:linear-gradient(90deg,#e9c56b,#fff0b0,#c39435)}
+.lid{position:absolute;left:2px;top:18px;width:96px;height:20px;background:#c12b3d;border:2px solid var(--gold);border-radius:5px;transition:transform .6s}
+.bow{position:absolute;top:0;left:39px;width:24px;height:19px;border:5px solid var(--gold);border-radius:50% 50% 0 50%;transform:rotate(25deg)}
+.gift.revealed .lid{transform:translateY(-32px) rotate(-12deg)}
+.gift-note{display:none;color:var(--gold);font-size:18px;margin-top:12px}.gift.revealed+.gift-note{display:block;animation:rise .8s}
+button{border:1px solid var(--gold);background:linear-gradient(135deg,#8e1e31,#5e1422);color:#fff5dc;border-radius:999px;padding:12px 19px;font:13px Arial,sans-serif;letter-spacing:1px;margin:7px;cursor:pointer}
+button.secondary{background:#102c23}
+footer{font:10px Arial,sans-serif;color:#bcae8c;letter-spacing:2px;margin-top:22px}
+.spark{position:absolute;color:#f7d98c;animation:twinkle 2s infinite alternate}@keyframes twinkle{to{opacity:.2;transform:scale(.6)}}@keyframes pulse{50%{transform:scale(1.06)}}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<div class="wrap"><main class="card">
+<div class="spark" style="top:24px;left:22px">✦</div><div class="spark" style="top:50px;right:25px;animation-delay:.7s">✧</div>
+<div class="kicker">A LITTLE CHRISTMAS MAGIC</div>
+<h1>MERRY<br>CHRISTMAS</h1>
+<div class="sub">A SPECIAL SURPRISE FOR</div>
+<div class="name">SUFUUU ❤️</div>
+<div class="divider"></div>
+<div class="envelope-area" id="envArea">
+<div class="envelope" id="envelope" role="button" aria-label="Open invitation" tabindex="0">
+<div class="env-back"></div><div class="letter">You're warmly invited<br>to a little Christmas magic ✨</div><div class="flap"></div><div class="seal">❄</div>
+</div></div>
+<div class="hint" id="hint">TAP THE ENVELOPE TO OPEN YOUR INVITATION</div>
+<section class="message" id="message">
+<div class="kicker">YOU ARE MOST WELCOME</div>
+<p class="wish">May your Christmas sparkle with joy, laughter and beautiful surprises. Sending you warm wishes, happiness and a little magic made just for you. 🎄</p>
+<div class="gift" id="gift" role="button" tabindex="0" aria-label="Open your gift"><div class="bow"></div><div class="lid"></div><div class="giftbox"></div></div>
+<div class="hint">TAP THE GIFT TO UNWRAP YOUR SURPRISE</div>
+<div class="gift-note" id="giftNote">🎁 SURPRISE! Wishing you the sweetest Christmas ever, SUFUUU! ❤️</div>
+</section>
+<div class="divider"></div>
+<button id="music">▶ PLAY CHRISTMAS MUSIC</button>
+<button class="secondary" id="replay">↻ REPLAY SURPRISE</button>
+<footer>MADE WITH CHRISTMAS MAGIC • 2026</footer>
+</main></div>
+<script>
+// Gentle original synthesized festive chime; starts only after the visitor taps Play.
+let audioCtx=null, musicTimer=null, noteIndex=0;
+const notes=[523.25,659.25,783.99,659.25,587.33,698.46,880,698.46];
+function playNote(){
+ if(!audioCtx)return;
+ const osc=audioCtx.createOscillator(), gain=audioCtx.createGain();
+ osc.type='sine';osc.frequency.value=notes[noteIndex++%notes.length];
+ gain.gain.setValueAtTime(.0001,audioCtx.currentTime);
+ gain.gain.exponentialRampToValueAtTime(.09,audioCtx.currentTime+.04);
+ gain.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+.55);
+ osc.connect(gain);gain.connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+.58);
+}
+document.getElementById('music').onclick=async()=>{
+ const b=document.getElementById('music');
+ if(musicTimer){clearInterval(musicTimer);musicTimer=null;b.textContent='▶ PLAY CHRISTMAS MUSIC';return;}
+ audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();await audioCtx.resume();playNote();musicTimer=setInterval(playNote,620);b.textContent='Ⅱ PAUSE MUSIC';
+};
+function openEnv(){document.getElementById('envArea').classList.add('open');document.getElementById('hint').style.display='none';document.getElementById('message').style.display='block';}
+document.getElementById('envelope').onclick=openEnv;
+document.getElementById('envelope').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openEnv();}};
+function openGift(){document.getElementById('gift').classList.add('revealed');document.getElementById('giftNote').style.display='block';}
+document.getElementById('gift').onclick=openGift;
+document.getElementById('gift').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openGift();}};
+document.getElementById('replay').onclick=()=>{document.getElementById('envArea').classList.remove('open');document.getElementById('message').style.display='none';document.getElementById('hint').style.display='block';document.getElementById('gift').classList.remove('revealed');document.getElementById('giftNote').style.display='none';};
+const c=document.getElementById('snow'),ctx=c.getContext('2d');let flakes=[];
+function resize(){c.width=innerWidth*devicePixelRatio;c.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);flakes=Array.from({length:95},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2.5+.5,s:Math.random()*1.1+.35,w:Math.random()*1.2-.6}));}
+function snow(){ctx.clearRect(0,0,innerWidth,innerHeight);ctx.fillStyle='rgba(255,246,220,.8)';for(const f of flakes){ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();f.y+=f.s;f.x+=f.w;if(f.y>innerHeight){f.y=-5;f.x=Math.random()*innerWidth;}if(f.x<0)f.x=innerWidth;if(f.x>innerWidth)f.x=0;}requestAnimationFrame(snow)}
+addEventListener('resize',resize);resize();snow();
+</script>
+</body></html>
